@@ -1,5 +1,5 @@
 <form [formGroup]="commentForm" (ngSubmit)="submitComment(commentForm.value)" [ngClass]="{'reply': reply,'edit': edit}">
-    <div class="form-group" [ngClass]="displayFieldWarn('commentAuthor')">
+    <div class="mb-3" [ngClass]="displayFieldWarn('commentAuthor')">
         <label for="commentAuthor" class="visually-hidden">Name</label>
         <input type="text" placeholder="Name" class="form-control" id="commentAuthor" formControlName="commentAuthor">
         <app-field-error-display 
@@ -7,7 +7,7 @@
             errorMsg="This field cannot be empty">
         </app-field-error-display>
     </div>
-    <div class="form-group" [ngClass]="displayFieldWarn('commentBody')">
+    <div class="mb-3" [ngClass]="displayFieldWarn('commentBody')">
         <label for="commentBody" class="visually-hidden">Your comment</label>
         <textarea placeholder='Type your comment here...' type="text" class="form-control" id="commentBody" formControlName="commentBody"></textarea>
         <app-field-error-display 
@@ -15,9 +15,10 @@
             errorMsg="This field cannot be empty">
         </app-field-error-display>
     </div>
+    <p *ngIf="submitError" class="text-danger" role="alert">Could not save your comment.</p>
     <button
         type="submit"
-        class="btn btn-primary mr-2"
+        class="btn btn-primary me-2"
         id="btn-submit"
         [ngClass]="{'btn-sm': reply || edit}"
         [disabled]="!commentForm.valid || commentForm.pristine"

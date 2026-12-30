@@ -8,6 +8,8 @@
   <div class="post-content" [innerHTML]="item.content"></div>
 </div>
 
+<p *ngIf="!post$" role="status">This article could not be found.</p>
+
 <button class="btn btn-outline-secondary mt-3" routerLink="/">
   Back to all posts
 </button>
@@ -24,21 +26,21 @@
                         <small class="text-muted">{{ item.date }}</small>
                     </h5>
                     <p class="mb-1">{{ item.content }}</p>
-                    <a class="btn btn-sm btn-link mr-1" *ngIf="item.children.length > 0" (click)="toggleShowReplies(item.id)">
-                        <small><i class="mr-1 fa" [ngClass]="{'fa-caret-up': item.childrenCollapsed, 'fa-caret-down': !item.childrenCollapsed}"></i></small>Show replies ({{ item.children.length }})
+                    <a class="btn btn-sm btn-link me-1" *ngIf="item.children.length > 0" (click)="toggleShowReplies(item.id)">
+                        <small><i class="me-1 fa" [ngClass]="{'fa-caret-up': item.childrenCollapsed, 'fa-caret-down': !item.childrenCollapsed}"></i></small>Show replies ({{ item.children.length }})
                     </a>
                     <button
-                        class="btn btn-sm btn-light mr-1"
+                        class="btn btn-sm btn-light me-1"
                         (click)="toggleShowReplyBox(item.id)"
                     >
-                        <small><i class="fa fa-mail-reply mr-1"></i></small>
+                        <small><i class="fa fa-mail-reply me-1"></i></small>
                         Reply
                     </button>
                     <button
                         class="btn btn-sm btn-light"
                         (click)="toggleShowEditComBox(item.id)"
                     >
-                        <small><i class="fa fa-edit mr-1"></i></small>
+                        <small><i class="fa fa-edit me-1"></i></small>
                         Edit
                     </button>
                     <div class="mt-3" [ngbCollapse]="item.replyBoxCollapsed">
@@ -70,7 +72,7 @@
     </ul>
 </div>
 
-<div class="comments-form-section pb-5">
+<div class="comments-form-section pb-5" *ngIf="post$">
     <h5 class="mt-5 mb-4">Leave a comment</h5>
     <app-comment-form
         [postId]="postId$"

@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BlogService } from '@app/services/blog.service';
 
 @Component({
+  standalone: false,
   selector: 'app-comment-form',
   templateUrl: './comment-form.component.html',
   styleUrls: ['./comment-form.component.scss']
@@ -22,6 +23,7 @@ export class CommentFormComponent implements OnInit {
   @Output() commentsUpdated: EventEmitter<any> = new EventEmitter();
 
   commentForm: FormGroup;
+  submitError = false;
 
   constructor(
     private _blogService: BlogService,
@@ -54,24 +56,24 @@ export class CommentFormComponent implements OnInit {
   }
 
   submitComment(data) {
-    let comment = {
-      postId: this.postId,
+    if (this.commentForm.invalid) return;
+    this.submitError = false;
+    const comment = {
+      postId: Number(this.postId),
       parent_id: this.parentId,
       user: data.commentAuthor,
-      content : data.commentBody,
-      date: (new Date()).toISOString().split('T')[0]
-    }
-
-    if(this.edit) {
-      this._blogService.updateComment(this.editCommentId, comment).toPromise().then(res => {
+      content: data.commentBody,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    const request = this.edit
+      ? this._blogService.updateComment(this.editCommentId, comment)
+      : this._blogService.submitComment(this.postId, comment);
+    request.subscribe({
+      next: () => {
+        this.commentForm.reset();
         this.commentsUpdated.emit(null);
-      });
-    }else {
-      this._blogService.submitComment(this.postId, comment).toPromise().then(res => {
-        this.commentsUpdated.emit(null);
-      });
-    }
-
-    this.commentForm.reset();
+      },
+      error: () => { this.submitError = true; }
+    });
   }
 }

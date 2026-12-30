@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { FieldErrorDisplayComponent } from '@app/components/field-error-display/field-error-display.component';
@@ -9,7 +9,7 @@ describe('CommentFormComponent', () => {
   let component: CommentFormComponent;
   let fixture: ComponentFixture<CommentFormComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         FormsModule,
@@ -31,7 +31,7 @@ describe('CommentFormComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the submit button', async(() => {
+  it('should render the submit button', waitForAsync(() => {
     const fixture = TestBed.createComponent(CommentFormComponent);
     fixture.detectChanges();
     const compiled = fixture.debugElement.nativeElement;
