@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-field-error-display',
   templateUrl: './field-error-display.component.html'
 })

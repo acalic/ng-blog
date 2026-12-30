@@ -4,8 +4,10 @@ import { ActivatedRoute } from '@angular/router';
 import { BlogService } from '@app/services/blog.service';
 
 import { Post } from '@app/models/post';
+import { Comment } from '@app/models/comment';
 
 @Component({
+  standalone: false,
   selector: 'app-post',
   templateUrl: './post.component.html',
   styleUrls: ['./post.component.scss']
@@ -30,7 +32,11 @@ export class PostComponent implements OnInit {
 
   ngOnInit() {
     this._route.params.subscribe(params => {
-      this.postId$ = params.id;
+      this.postId$ = Number(params.id);
+      this.post$ = null;
+      this.commentsCollapsedIds = [];
+      this.commentReplyBoxActiveId = undefined;
+      this.commentEditBoxActiveId = undefined;
       this.blogService.getPostById(params.id).subscribe((res: Post) => {
         this.post$ = res;
       })
@@ -74,6 +80,7 @@ export class PostComponent implements OnInit {
   }
 
   listToTree(arr: Comment[]) {
+    this.commentsTree = {};
     let tree = [],
         arrElem,
         mappedElem;
@@ -92,7 +99,7 @@ export class PostComponent implements OnInit {
       if (this.commentsTree.hasOwnProperty(id)) {
         mappedElem = this.commentsTree[id];
         // If the element is not at the root level, add it to its parent array of children.
-        if (mappedElem.parent_id) {
+        if (mappedElem.parent_id && this.commentsTree[mappedElem.parent_id]) {
           this.commentsTree[mappedElem['parent_id']]['children'].push(mappedElem);
         }
         // If the element is at the root level, add it to first level elements array.

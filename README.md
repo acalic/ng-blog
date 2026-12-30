@@ -1,23 +1,27 @@
-![App Banner](src/assets/images/app-banner.png)
-
-## Demo: [https://ng-blog-01.firebaseapp.com/](https://ng-blog-01.firebaseapp.com/)
-
 # Angular Blog
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 9.1.4.
+[Firebase demo](https://ng-blog-01.firebaseapp.com/)
 
-## Installation
+This portfolio demo uses Angular 20 and bundled sample articles. The previous Azure API is no longer needed. Comments and replies are local to the current browser and are not shared across visitors.
 
-Run `npm i` to install the dependencies
+## Run locally
 
-## API server (IMPORTANT!)
-The mock API server needs to run locally before serving the app in dev mode
-https://github.com/LetsGetChecked/developer-challenge-api
+Use Node.js 22 or later.
 
-## Development server
+```sh
+npm ci --ignore-scripts
+npm start
+npm test
+npm run build
+npm audit
+```
 
-Run `npm start` for a dev server, it will open in a new tab. The app will automatically reload if you change any of the source files.
+## Deploy
 
-## Running unit tests
+The Firebase Hosting configuration targets the existing `ng-blog-01` project, with SPA rewrites for article routes. After building, sign in with an authorized Firebase CLI account and run:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```sh
+firebase deploy --only hosting --project ng-blog-01
+```
+
+No database or VPS is required.

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FieldErrorDisplayComponent } from './field-error-display.component';
 
@@ -6,7 +6,7 @@ describe('FieldErrorDisplayComponent', () => {
   let component: FieldErrorDisplayComponent;
   let fixture: ComponentFixture<FieldErrorDisplayComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ FieldErrorDisplayComponent ]
     })
@@ -23,7 +23,7 @@ describe('FieldErrorDisplayComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should redner the error', async(() => {
+  it('should redner the error', waitForAsync(() => {
     fixture = TestBed.createComponent(FieldErrorDisplayComponent);
     component = fixture.componentInstance;
 
